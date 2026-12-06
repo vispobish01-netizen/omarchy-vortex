@@ -73,6 +73,9 @@ const M = sandbox.__exports
       shield: true,
       uptime_secs: 90,
       exit_ip: "198.51.100.42",
+      iface: "vx0",
+      rx_bytes_sec: 512000,
+      tx_bytes_sec: 64000,
       rx_bytes: 123456,
       tx_bytes: 65432,
       daemon_online: true
@@ -80,10 +83,25 @@ const M = sandbox.__exports
   )
   assert.equal(st.valid, true)
   assert.equal(st.connected, true)
+  assert.equal(st.mode, "tunnel")
   assert.equal(st.flag, "🇩🇪")
   assert.equal(st.protocol, "VLESS")
   assert.equal(st.exitIp, "198.51.100.42")
+  assert.equal(st.rxBytesSec, 512000)
+  assert.equal(st.txBytesSec, 64000)
   assert.equal(st.rxBytes, 123456)
+
+  // Real runtime iface wins over stale saved mode preference when connected
+  const stProxy = M.parseStatus(
+    JSON.stringify({
+      connected: true,
+      mode: "tunnel",
+      iface: "127.0.0.1:1080",
+      node: "Leopard"
+    })
+  )
+  assert.equal(stProxy.valid, true)
+  assert.equal(stProxy.mode, "proxy")
 
   // Malformed JSON never throws
   assert.equal(M.parseStatus("not-json").valid, false)

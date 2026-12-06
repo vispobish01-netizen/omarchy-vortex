@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "vispobish.vortex",
   "name": "Vortex",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "vispobish",
   "license": "MIT",
   "description": "Keyboard-driven VPN & proxy control center for Omarchy — VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess, Shadowsocks (sing-box + Xray-core), live throughput sparkline, split tunneling, and atomic nftables kill-switch.",

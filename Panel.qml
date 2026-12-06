@@ -47,8 +47,8 @@ Ui.Panel {
 
   readonly property string computedBarLabel: {
     if (vertical || !showBarLabel || !vortex.installed || !vortex.active) return ""
-    if (barLabelMode === "speed" && vortex.rxBps > 0) {
-      return Model.formatCompactRate(vortex.rxBps)
+    if (barLabelMode === "speed") {
+      return "↓" + Model.formatCompactRate(vortex.rxBps)
     }
     if (barLabelMode === "node") {
       return Model.clampText(vortex.nodeFlag + " " + Model.stripLeadingFlag(vortex.nodeName), 14)

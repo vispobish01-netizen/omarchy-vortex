@@ -302,7 +302,10 @@ Item {
       return
     }
     _desiredMode = next
-    runVortexAction(["mode", next], "mode")
+    _lastRxBytes = -1
+    _lastTxBytes = -1
+    _lastSampleMs = 0
+    runVortexAction(["mode", next], "mode:" + next)
   }
 
   function toggleShield() {
@@ -442,7 +445,9 @@ Item {
 
     var nowMs = Date.now()
     if (st.connected) {
-      if (st.rxBytesSec >= 0 && st.txBytesSec >= 0) {
+      var hasLiveRate = (st.rxBytesSec > 0 || st.txBytesSec > 0)
+      var canComputeDelta = (_lastSampleMs > 0 && _lastRxBytes >= 0 && st.rxBytes >= _lastRxBytes && st.txBytes >= _lastTxBytes)
+      if (hasLiveRate) {
         rxBps = st.rxBytesSec
         txBps = st.txBytesSec
         rxTotal = st.rxBytes
@@ -455,13 +460,26 @@ Item {
       } else if (st.rxBytes > 0 || st.txBytes > 0) {
         rxTotal = st.rxBytes
         txTotal = st.txBytes
-        if (_lastSampleMs > 0 && _lastRxBytes >= 0 && st.rxBytes >= _lastRxBytes && st.txBytes >= _lastTxBytes) {
+        if (canComputeDelta) {
           var dt = Math.max(0.25, (nowMs - _lastSampleMs) / 1000.0)
           rxBps = (st.rxBytes - _lastRxBytes) / dt
           txBps = (st.txBytes - _lastTxBytes) / dt
-          rxHistory = Model.pushSample(rxHistory, rxBps)
-          txHistory = Model.pushSample(txHistory, txBps)
+        } else {
+          rxBps = Math.max(0, st.rxBytesSec)
+          txBps = Math.max(0, st.txBytesSec)
         }
+        rxHistory = Model.pushSample(rxHistory, rxBps)
+        txHistory = Model.pushSample(txHistory, txBps)
+        _lastRxBytes = st.rxBytes
+        _lastTxBytes = st.txBytes
+        _lastSampleMs = nowMs
+      } else if (st.rxBytesSec >= 0 && st.txBytesSec >= 0) {
+        rxBps = st.rxBytesSec
+        txBps = st.txBytesSec
+        rxTotal = st.rxBytes
+        txTotal = st.txBytes
+        rxHistory = Model.pushSample(rxHistory, rxBps)
+        txHistory = Model.pushSample(txHistory, txBps)
         _lastRxBytes = st.rxBytes
         _lastTxBytes = st.txBytes
         _lastSampleMs = nowMs
@@ -484,10 +502,12 @@ Item {
     _updateCurrentRtt()
   }
 
-  // Idle timer: lightweight bar check only when demoState is off and binary is installed
+  // Idle timer: lightweight bar check (faster only while connected with live speed bar label)
   Timer {
     id: idleTimer
-    interval: root.refreshIntervalSec * 1000
+    interval: (root.connected && String(root.setting("barLabelMode", "flag_rtt")) === "speed")
+      ? Math.min(root.refreshIntervalSec * 1000, 2500)
+      : (root.refreshIntervalSec * 1000)
     repeat: true
     running: root.demoState === "" && root.installed && !root.panelOpen
     onTriggered: root.refreshStatus()
@@ -666,6 +686,10 @@ Item {
           root.showFeedback("Imported payload from clipboard", false)
         } else if (root._pendingActionTag === "best") {
           root.showFeedback("Connected to fastest node", false)
+        } else if (root._pendingActionTag === "mode:tunnel") {
+          root.showFeedback("Switched to TUN (vx0)", false)
+        } else if (root._pendingActionTag === "mode:proxy") {
+          root.showFeedback("Switched to Proxy (127.0.0.1:1080)", false)
         }
       }
       delayedRefresh.restart()

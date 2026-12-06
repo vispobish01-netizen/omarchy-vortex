@@ -193,7 +193,11 @@ function parseStatus(jsonText) {
     if (!obj || typeof obj !== "object") return fallback
     var node = clampText(obj.node || "", 96)
     var connected = Boolean(obj.connected)
+    var iface = clampText(obj.iface || "", 32)
     var mode = String(obj.mode || "tunnel").toLowerCase() === "proxy" ? "proxy" : "tunnel"
+    if (connected && iface !== "") {
+      mode = iface.indexOf(":") !== -1 ? "proxy" : "tunnel"
+    }
     return {
       valid: true,
       connected: connected,
@@ -207,7 +211,7 @@ function parseStatus(jsonText) {
       shield: Boolean(obj.shield),
       uptimeSecs: Math.max(0, Number(obj.uptime_secs) || 0),
       exitIp: clampText(obj.exit_ip || "", 64),
-      iface: clampText(obj.iface || "", 32),
+      iface: iface,
       backend: clampText(obj.backend || "", 32),
       singboxVersion: clampText(obj.singbox_version || "", 32),
       xrayVersion: clampText(obj.xray_version || "", 32),
