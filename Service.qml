@@ -441,20 +441,36 @@ Item {
     selectionMode = st.selectionMode
 
     var nowMs = Date.now()
-    if (st.connected && (st.rxBytes > 0 || st.txBytes > 0)) {
-      rxTotal = st.rxBytes
-      txTotal = st.txBytes
-      if (_lastSampleMs > 0 && _lastRxBytes >= 0 && st.rxBytes >= _lastRxBytes && st.txBytes >= _lastTxBytes) {
-        var dt = Math.max(0.25, (nowMs - _lastSampleMs) / 1000.0)
-        rxBps = (st.rxBytes - _lastRxBytes) / dt
-        txBps = (st.txBytes - _lastTxBytes) / dt
+    if (st.connected) {
+      if (st.rxBytesSec >= 0 && st.txBytesSec >= 0) {
+        rxBps = st.rxBytesSec
+        txBps = st.txBytesSec
+        rxTotal = st.rxBytes
+        txTotal = st.txBytes
         rxHistory = Model.pushSample(rxHistory, rxBps)
         txHistory = Model.pushSample(txHistory, txBps)
+        _lastRxBytes = st.rxBytes
+        _lastTxBytes = st.txBytes
+        _lastSampleMs = nowMs
+      } else if (st.rxBytes > 0 || st.txBytes > 0) {
+        rxTotal = st.rxBytes
+        txTotal = st.txBytes
+        if (_lastSampleMs > 0 && _lastRxBytes >= 0 && st.rxBytes >= _lastRxBytes && st.txBytes >= _lastTxBytes) {
+          var dt = Math.max(0.25, (nowMs - _lastSampleMs) / 1000.0)
+          rxBps = (st.rxBytes - _lastRxBytes) / dt
+          txBps = (st.txBytes - _lastTxBytes) / dt
+          rxHistory = Model.pushSample(rxHistory, rxBps)
+          txHistory = Model.pushSample(txHistory, txBps)
+        }
+        _lastRxBytes = st.rxBytes
+        _lastTxBytes = st.txBytes
+        _lastSampleMs = nowMs
+      } else if (st.mode === "tunnel" && !sysStatsProcess.running) {
+        // Fallback for older vortex CLI binaries: read vx0 sysfs counters directly.
+        sysStatsProcess.command = ["cat", "/sys/class/net/vx0/statistics/rx_bytes", "/sys/class/net/vx0/statistics/tx_bytes"]
+        sysStatsProcess.running = true
       }
-      _lastRxBytes = st.rxBytes
-      _lastTxBytes = st.txBytes
-      _lastSampleMs = nowMs
-    } else if (!st.connected) {
+    } else {
       rxBps = 0
       txBps = 0
       rxTotal = 0
@@ -564,6 +580,33 @@ Item {
       if (exitCode === 0) {
         root._applyStatusParsed(Model.parseStatus(String(statusOut.text || "")))
       }
+    }
+  }
+
+  Process {
+    id: sysStatsProcess
+    running: false
+    command: []
+    stdout: StdioCollector { id: sysStatsOut; waitForEnd: true }
+    onExited: function(exitCode) {
+      if (root.demoState !== "" || exitCode !== 0 || !root.connected) return
+      var lines = String(sysStatsOut.text || "").trim().split(/\s+/)
+      if (lines.length < 2) return
+      var rx = Math.max(0, Number(lines[0]) || 0)
+      var tx = Math.max(0, Number(lines[1]) || 0)
+      var nowMs = Date.now()
+      root.rxTotal = rx
+      root.txTotal = tx
+      if (root._lastSampleMs > 0 && root._lastRxBytes >= 0 && rx >= root._lastRxBytes && tx >= root._lastTxBytes) {
+        var dt = Math.max(0.25, (nowMs - root._lastSampleMs) / 1000.0)
+        root.rxBps = (rx - root._lastRxBytes) / dt
+        root.txBps = (tx - root._lastTxBytes) / dt
+        root.rxHistory = Model.pushSample(root.rxHistory, root.rxBps)
+        root.txHistory = Model.pushSample(root.txHistory, root.txBps)
+      }
+      root._lastRxBytes = rx
+      root._lastTxBytes = tx
+      root._lastSampleMs = nowMs
     }
   }
 

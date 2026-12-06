@@ -182,6 +182,8 @@ function parseStatus(jsonText) {
     singboxVersion: "",
     xrayVersion: "",
     selectionMode: "Manual",
+    rxBytesSec: -1,
+    txBytesSec: -1,
     rxBytes: 0,
     txBytes: 0
   }
@@ -210,6 +212,8 @@ function parseStatus(jsonText) {
       singboxVersion: clampText(obj.singbox_version || "", 32),
       xrayVersion: clampText(obj.xray_version || "", 32),
       selectionMode: clampText(obj.selection_mode || "Manual", 32),
+      rxBytesSec: obj.rx_bytes_sec !== undefined ? Math.max(0, Number(obj.rx_bytes_sec) || 0) : -1,
+      txBytesSec: obj.tx_bytes_sec !== undefined ? Math.max(0, Number(obj.tx_bytes_sec) || 0) : -1,
       rxBytes: Math.max(0, Number(obj.rx_bytes) || 0),
       txBytes: Math.max(0, Number(obj.tx_bytes) || 0)
     }
