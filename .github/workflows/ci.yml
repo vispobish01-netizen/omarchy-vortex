@@ -1,0 +1,32 @@
+name: Validate Plugin
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+
+jobs:
+  validate:
+    name: Manifest, Security & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify zero symlinks inside plugin repository
+        run: |
+          link=$(find . -name .git -prune -o -type l -print -quit)
+          if [ -n "$link" ]; then
+            echo "Symlinks are forbidden in Omarchy plugins: $link" >&2
+            exit 1
+          fi
+      - name: Validate manifest.json schema
+        run: |
+          jq -e '.schemaVersion == 1' manifest.json >/dev/null
+          jq -e '(.id | type) == "string" and (.id | startswith("omarchy.") | not)' manifest.json >/dev/null
+          jq -e '(.kinds | index("bar-widget")) != null' manifest.json >/dev/null
+          ep=$(jq -r '.entryPoints.barWidget' manifest.json)
+          test -f "$ep"
+      - name: Run Model, Security, PlainText & 10-Language i18n Tests
+        run: node tests/model_test.mjs

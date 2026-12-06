@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "vispobish.vortex",
+  "name": "Vortex",
+  "version": "1.0.0",
+  "author": "vispobish",
+  "license": "MIT",
+  "description": "Keyboard-driven VPN & proxy control center for Omarchy — VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess, Shadowsocks (sing-box + Xray-core), live throughput sparkline, split tunneling, and atomic nftables kill-switch.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Vortex",
+    "description": "Control VLESS REALITY, Hysteria 2, TUIC, and Xray/sing-box tunnels, nftables kill-switch, split-tunneling presets, and live leak audits directly from the Omarchy bar.",
+    "category": "Network",
+    "aliases": [
+      "vortex",
+      "vpn",
+      "proxy",
+      "vless",
+      "reality",
+      "hysteria2",
+      "tuic",
+      "sing-box",
+      "xray",
+      "v2ray",
+      "tunnel",
+      "killswitch"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showBarLabel": true,
+      "barLabelMode": "flag_rtt",
+      "showSparkline": true,
+      "refreshIntervalSec": 10,
+      "notifyStateChanges": false
+    },
+    "schema": [
+      {
+        "key": "showBarLabel",
+        "type": "boolean",
+        "label": "Show live status text next to bar icon when connected",
+        "defaultValue": true
+      },
+      {
+        "key": "barLabelMode",
+        "type": "string",
+        "label": "Bar label format (flag_rtt, rtt, speed, node)",
+        "defaultValue": "flag_rtt"
+      },
+      {
+        "key": "showSparkline",
+        "type": "boolean",
+        "label": "Show live throughput sparkline inside the panel",
+        "defaultValue": true
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Idle status refresh interval (seconds)",
+        "min": 5,
+        "max": 300,
+        "step": 5,
+        "defaultValue": 10
+      },
+      {
+        "key": "notifyStateChanges",
+        "type": "boolean",
+        "label": "Send desktop notifications on panel actions",
+        "defaultValue": false
+      }
+    ]
+  }
+}
