@@ -41,7 +41,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "Audit de fuites",
   "security.auditing": "Analyse…",
-  "security.restartDaemon": "Redémarrer",
+  "security.refresh": "Actualiser",
   "onboarding.title": "Installez Vortex pour débloquer ce panneau",
   "onboarding.body": "Vortex propulse VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess et Shadowsocks via sing-box + Xray-core avec un kill-switch nftables.",
   "onboarding.install": "Installer Vortex"

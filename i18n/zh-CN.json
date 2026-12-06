@@ -40,7 +40,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "运行泄漏检测",
   "security.auditing": "检测中…",
-  "security.restartDaemon": "重启服务",
+  "security.refresh": "刷新",
   "onboarding.title": "安装 Vortex 以启用此面板",
   "onboarding.body": "Vortex 基于 sing-box + Xray-core 驱动 VLESS REALITY、Hysteria 2、TUIC v5、Trojan、VMess 与 Shadowsocks，内置 nftables 防泄漏保护。",
   "onboarding.install": "安装 Vortex"

@@ -40,11 +40,7 @@ omarchy bar put vispobish.vortex --section right
 
 ### 2. Install Vortex (if not already installed)
 
-Don't have [Vortex](https://github.com/vispobish01-netizen/vortex) yet? **Click the Vortex icon in your bar** and hit **`⚡ Install Vortex`** right from the onboarding card — or run:
-
-```bash
-git clone https://github.com/vispobish01-netizen/vortex.git && cd vortex && ./install.sh
-```
+Don't have [Vortex](https://github.com/vispobish01-netizen/vortex) yet? **Click the Vortex icon in your bar** and hit **`⚡ Install Vortex`** right from the onboarding card to open the official [Vortex Releases & Installation Guide](https://github.com/vispobish01-netizen/vortex/releases).
 
 ---
 
@@ -57,7 +53,7 @@ git clone https://github.com/vispobish01-netizen/vortex.git && cd vortex && ./in
   - **Quick Strip**: `TUN ⇄ PROXY` mode, atomic `nftables` **Shield** kill-switch, **Fastest** auto-probe connect, and parallel **Ping** across all nodes.
   - **Nodes Tab (`1`)**: Live search filter (`/`), country flags, protocol badges (`VLESS`, `HY2`, `TUIC`, `TROJAN`, `VMESS`, `SS`), and color-coded RTT pills.
   - **Routing Tab (`2`)**: 7 one-click split-tunneling presets (`Bypass LAN`, `Block Ads`, `Direct Domestic`, `Global Proxy`, `TLS Fragment`, `IPv6 Stack`, `FakeDNS`).
-  - **Security Tab (`3`)**: Inline **Leak Audit** (`Public IP`, `DNS`, `IPv6`, `WebRTC`) + core version strip (`sing-box` + `Xray-core`) + daemon restart.
+  - **Security Tab (`3`)**: Inline **Leak Audit** (`Public IP`, `DNS`, `IPv6`, `WebRTC`) + core version strip (`sing-box` + `Xray-core`) + instant status refresh.
   - **Clipboard Import**: Copy any `vless://`, `hy2://`, `tuic://`, `trojan://`, `vmess://`, `ss://`, Clash YAML, or subscription URL and click **`Paste Link`** straight from the bar!
 - **10 Live Languages + RTL**: Instant live switching without restarting the shell (`en`, `fa` Persian RTL, `ar` Arabic RTL, `da`, `de`, `es`, `fr`, `ru`, `zh-CN`, `ja`).
 - **Hardened Plugin Security**:

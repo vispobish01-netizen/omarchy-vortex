@@ -41,7 +41,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "Leak-Test starten",
   "security.auditing": "Prüfe…",
-  "security.restartDaemon": "Neustart",
+  "security.refresh": "Aktualisieren",
   "onboarding.title": "Installiere Vortex für dieses Panel",
   "onboarding.body": "Vortex betreibt VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess und Shadowsocks über sing-box + Xray-core mit atomarem nftables-Kill-Switch.",
   "onboarding.install": "Vortex installieren"

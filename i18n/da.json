@@ -41,7 +41,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "Kør lækagetest",
   "security.auditing": "Tester…",
-  "security.restartDaemon": "Genstart",
+  "security.refresh": "Opdatér",
   "onboarding.title": "Installér Vortex for at aktivere panelet",
   "onboarding.body": "Vortex kører VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess og Shadowsocks via sing-box + Xray-core med et atomisk nftables kill-switch.",
   "onboarding.install": "Installér Vortex"

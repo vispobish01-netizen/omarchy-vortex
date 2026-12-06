@@ -878,14 +878,14 @@ Ui.Panel {
             }
 
             Button {
-              text: strings.t("security.restartDaemon")
+              text: strings.t("security.refresh")
               iconText: "󰑐"
               bordered: true
               foreground: root.foreground
               accent: root.accent
               fontFamily: root.fontFamily
               fontSize: Style.font.caption
-              onClicked: vortex.restartDaemon()
+              onClicked: vortex.refreshSecurity()
             }
           }
 

@@ -41,7 +41,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "تست نشت امنیت",
   "security.auditing": "در حال بررسی…",
-  "security.restartDaemon": "ری‌استارت",
+  "security.refresh": "بروزرسانی",
   "onboarding.title": "برای فعال‌سازی این پنل، Vortex را نصب کنید",
   "onboarding.body": "Vortex پروتکل‌های VLESS REALITY، Hysteria 2، TUIC v5، Trojan، VMess و Shadowsocks را روی sing-box + Xray-core با سپر ضدنشت nftables اجرا می‌کند.",
   "onboarding.install": "نصب Vortex"

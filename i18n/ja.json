@@ -40,7 +40,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "リーク診断を実行",
   "security.auditing": "診断中…",
-  "security.restartDaemon": "再起動",
+  "security.refresh": "更新",
   "onboarding.title": "Vortex をインストールしてパネルを有効化",
   "onboarding.body": "Vortex は sing-box + Xray-core 上で VLESS REALITY、Hysteria 2、TUIC v5、Trojan、VMess、Shadowsocks と nftables キルスイッチを統合管理します。",
   "onboarding.install": "Vortex をインストール"

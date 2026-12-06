@@ -378,11 +378,9 @@ Item {
     showFeedback("Copied " + ip, false)
   }
 
-  function restartDaemon() {
-    if (demoState !== "") return
-    Quickshell.execDetached(["systemctl", "--user", "restart", "vortexd.service"])
-    showFeedback("Restarting vortexd…", false)
-    delayedRefresh.restart()
+  function refreshSecurity() {
+    refreshAll()
+    showFeedback("Refreshed Vortex status", false)
   }
 
   function openGui() {
@@ -398,10 +396,8 @@ Item {
   }
 
   function installVortex() {
-    var cmd = "git clone https://github.com/vispobish01-netizen/vortex.git && cd vortex && ./install.sh"
-    Quickshell.execDetached(["wl-copy", "--", cmd])
-    Quickshell.execDetached(["xdg-open", "https://github.com/vispobish01-netizen/vortex#-quick-install"])
-    showFeedback("Install command copied — paste in your terminal", false)
+    Quickshell.execDetached(["xdg-open", "https://github.com/vispobish01-netizen/vortex/releases"])
+    showFeedback("Opened Vortex releases page", false)
   }
 
   function openProjectRepo() {

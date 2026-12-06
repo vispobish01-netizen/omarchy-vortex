@@ -41,7 +41,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "Run Leak Audit",
   "security.auditing": "Auditing…",
-  "security.restartDaemon": "Restart",
+  "security.refresh": "Refresh",
   "onboarding.title": "Install Vortex to unlock this panel",
   "onboarding.body": "Vortex powers VLESS REALITY, Hysteria 2, TUIC v5, Trojan, VMess, and Shadowsocks over sing-box + Xray-core with an atomic nftables kill-switch.",
   "onboarding.install": "Install Vortex"

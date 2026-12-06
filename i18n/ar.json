@@ -45,7 +45,7 @@
   "preset.fakeDns": "FakeDNS",
   "security.runAudit": "فحص التسرب",
   "security.auditing": "جاري الفحص…",
-  "security.restartDaemon": "إعادة تشغيل",
+  "security.refresh": "تحديث",
   "onboarding.title": "ثبّت Vortex لتفعيل هذه اللوحة",
   "onboarding.body": "يشغّل Vortex بروتوكولات VLESS REALITY و Hysteria 2 و TUIC v5 و Trojan و VMess و Shadowsocks عبر sing-box + Xray-core مع درع nftables.",
   "onboarding.install": "تثبيت Vortex"
