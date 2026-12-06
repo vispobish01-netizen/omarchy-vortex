@@ -398,12 +398,10 @@ Item {
   }
 
   function installVortex() {
-    Quickshell.execDetached([
-      "xdg-terminal-exec",
-      "bash",
-      "-c",
-      "bash <(curl -fsSL https://raw.githubusercontent.com/vispobish01-netizen/vortex/master/install.sh); echo ''; read -rp 'Press Enter to close…'"
-    ])
+    var cmd = "git clone https://github.com/vispobish01-netizen/vortex.git && cd vortex && ./install.sh"
+    Quickshell.execDetached(["wl-copy", "--", cmd])
+    Quickshell.execDetached(["xdg-open", "https://github.com/vispobish01-netizen/vortex#-quick-install"])
+    showFeedback("Install command copied — paste in your terminal", false)
   }
 
   function openProjectRepo() {
