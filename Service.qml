@@ -74,7 +74,7 @@ Item {
   property bool leaking: false
   property bool actionBusy: false
 
-  readonly property bool busy: actionBusy || probing || leaking || actionProcess.running
+  readonly property bool busy: actionBusy || probing || leaking || actionProcess.running || importProcess.running
   readonly property int refreshIntervalSec: intSetting("refreshIntervalSec", 10, 5, 300)
   readonly property bool notifyStateChanges: setting("notifyStateChanges", false) === true
 
@@ -85,6 +85,7 @@ Item {
   property double _lastTxBytes: -1
   property double _lastSampleMs: 0
   property string _pendingActionTag: ""
+  property string _pendingImportPayload: ""
   property bool _checkedBinaries: false
 
   function setting(name, fallback) {
@@ -719,15 +720,26 @@ Item {
     running: false
     command: []
     stdout: StdioCollector { id: leakOut; waitForEnd: true }
-    onExited: function() {
+    onExited: function(exitCode) {
       root.leaking = false
       var rep = Model.parseLeakReport(String(leakOut.text || ""))
-      if (rep) {
-        root.leakReport = rep
-        root.showFeedback(rep.isSecure ? "Zero leaks detected" : "Potential leak detected", !rep.isSecure)
-      } else {
-        root.showFeedback("Leak audit failed", true)
+      if (exitCode !== 0) {
+        if (rep && rep.isSecure === false) {
+          root.leakReport = rep
+          root.showFeedback("Potential leak detected", true)
+        } else {
+          root.leakReport = null
+          root.showFeedback("Leak audit failed (exit " + exitCode + ")", true)
+        }
+        return
       }
+      if (!rep) {
+        root.leakReport = null
+        root.showFeedback("Leak audit returned incomplete data", true)
+        return
+      }
+      root.leakReport = rep
+      root.showFeedback(rep.isSecure ? "Zero leaks detected" : "Potential leak detected", !rep.isSecure)
     }
   }
 
@@ -746,7 +758,42 @@ Item {
         root.showFeedback("Clipboard empty or too large", true)
         return
       }
-      root.runVortexAction(["add", payload], "import")
+      if (importProcess.running) return
+      // Pass payload over private stdin (never argv) so credentials never appear in process arguments.
+      root._pendingImportPayload = payload
+      root.actionBusy = true
+      importProcess.stdinEnabled = true
+      importProcess.command = ["vortex", "add", "-"]
+      importProcess.running = true
+    }
+  }
+
+  Process {
+    id: importProcess
+    running: false
+    stdinEnabled: true
+    command: []
+    stdout: StdioCollector { id: importOut; waitForEnd: true }
+    stderr: StdioCollector { id: importErr; waitForEnd: true }
+    onRunningChanged: {
+      if (running && root._pendingImportPayload !== "") {
+        var data = root._pendingImportPayload
+        root._pendingImportPayload = ""
+        importProcess.write(data + "\n")
+        importProcess.stdinEnabled = false
+      }
+    }
+    onExited: function(exitCode) {
+      root.actionBusy = false
+      root._pendingImportPayload = ""
+      if (exitCode !== 0) {
+        var errText = String(importErr.text || importOut.text || "").trim()
+        var lastLine = errText.split("\n").filter(function(l) { return l.trim() !== "" }).pop() || "Import failed"
+        root.showFeedback(lastLine.replace(/\x1b\[[0-9;]*m/g, ""), true)
+      } else {
+        root.showFeedback("Imported payload from clipboard", false)
+      }
+      delayedRefresh.restart()
     }
   }
 }

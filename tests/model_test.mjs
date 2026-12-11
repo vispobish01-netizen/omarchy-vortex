@@ -123,13 +123,20 @@ const M = sandbox.__exports
   assert.equal(profiles[0].active, true)
 }
 
-// 6. Leak report parsing even when stderr/banner text wraps JSON
+// 6. Strict leak report schema & boolean type validation
 {
   const rep = M.parseLeakReport(
     '{"is_secure":true,"real_ip":"198.51.100.42","exit_ip":"198.51.100.42","checks":[{"name":"DNS","passed":true,"details":"DoH"}]}'
   )
   assert.equal(rep.isSecure, true)
   assert.equal(rep.checks.length, 1)
+
+  // Reject missing/non-boolean flags, empty checks, inconsistent state, or wrapped garbage
+  assert.equal(M.parseLeakReport('{"is_secure":"true","checks":[{"name":"DNS","passed":true}]}'), null)
+  assert.equal(M.parseLeakReport('{"is_secure":true,"checks":[]}'), null)
+  assert.equal(M.parseLeakReport('{"is_secure":true,"checks":[{"name":"DNS","passed":"yes"}]}'), null)
+  assert.equal(M.parseLeakReport('{"is_secure":true,"checks":[{"name":"DNS","passed":false}]}'), null)
+  assert.equal(M.parseLeakReport('error prefix {"is_secure":true,"checks":[{"name":"DNS","passed":true}]}'), null)
 }
 
 // 7. i18n catalog key parity across all shipped languages + manifest validation

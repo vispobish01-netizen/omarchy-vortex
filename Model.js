@@ -326,26 +326,35 @@ function parseRoutes(jsonText) {
 }
 
 function parseLeakReport(jsonText) {
-  if (!jsonText || jsonText.length > 262144) return null
-  var start = jsonText.indexOf("{")
-  var end = jsonText.lastIndexOf("}")
-  if (start === -1 || end <= start) return null
+  if (typeof jsonText !== "string" || jsonText.length === 0 || jsonText.length > 262144) return null
+  var trimmed = jsonText.trim()
+  if (trimmed.length === 0 || trimmed[0] !== "{" || trimmed[trimmed.length - 1] !== "}") return null
   try {
-    var obj = JSON.parse(jsonText.slice(start, end + 1))
-    if (!obj || typeof obj !== "object") return null
-    var rawChecks = Array.isArray(obj.checks) ? obj.checks : []
+    var obj = JSON.parse(trimmed)
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null
+    if (typeof obj.is_secure !== "boolean") return null
+    if (!Array.isArray(obj.checks) || obj.checks.length === 0 || obj.checks.length > 16) return null
+    if (obj.real_ip !== undefined && typeof obj.real_ip !== "string") return null
+    if (obj.exit_ip !== undefined && typeof obj.exit_ip !== "string") return null
+
     var checks = []
-    for (var i = 0; i < Math.min(rawChecks.length, 16); i++) {
-      var c = rawChecks[i]
-      if (!c || typeof c !== "object") continue
+    var allPassed = true
+    for (var i = 0; i < obj.checks.length; i++) {
+      var c = obj.checks[i]
+      if (!c || typeof c !== "object" || Array.isArray(c)) return null
+      if (typeof c.name !== "string" || c.name.trim().length === 0) return null
+      if (typeof c.passed !== "boolean") return null
+      if (c.details !== undefined && typeof c.details !== "string") return null
+      if (!c.passed) allPassed = false
       checks.push({
-        name: clampText(c.name || "Check", 48),
-        passed: Boolean(c.passed),
+        name: clampText(c.name, 48),
+        passed: c.passed,
         details: clampText(c.details || "", 120)
       })
     }
+    if (obj.is_secure === true && !allPassed) return null
     return {
-      isSecure: Boolean(obj.is_secure),
+      isSecure: obj.is_secure,
       realIp: clampText(obj.real_ip || "", 64),
       exitIp: clampText(obj.exit_ip || "", 64),
       checks: checks
