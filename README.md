@@ -38,9 +38,11 @@ Optional — place it explicitly on the right section of the bar:
 omarchy bar put vispobish.vortex --section right
 ```
 
-### 2. Install Vortex (if not already installed)
+### 2. Install or update Vortex (**minimum CLI version: `v0.4.2+`**)
 
-Don't have [Vortex](https://github.com/vispobish01-netizen/vortex) yet? **Click the Vortex icon in your bar** and hit **`⚡ Install Vortex`** right from the onboarding card to open the official [Vortex Releases & Installation Guide](https://github.com/vispobish01-netizen/vortex/releases).
+This plugin requires **[Vortex](https://github.com/vispobish01-netizen/vortex) `v0.4.2` or newer** (for private `stdin` clipboard import via `vortex add -`, live throughput telemetry, and automatic `TUN ⇄ PROXY` mode switching).
+
+Don't have Vortex `v0.4.2+` yet? **Click the Vortex icon in your bar** and hit **`⚡ Install Vortex`** right from the onboarding card to open the official [Vortex Releases & Installation Guide](https://github.com/vispobish01-netizen/vortex/releases).
 
 ---
 
